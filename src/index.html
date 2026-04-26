@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADE OS — Prince</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#080808;--surface:#0f0f0f;--card:#131313;--border:#1c1c1c;--border2:#242424;
+  --accent:#00e676;--accent-dim:rgba(0,230,118,0.08);--accent-dim2:rgba(0,230,118,0.15);
+  --red:#ff3d3d;--red-dim:rgba(255,61,61,0.08);
+  --yellow:#ffb300;--yellow-dim:rgba(255,179,0,0.08);
+  --blue:#2979ff;--blue-dim:rgba(41,121,255,0.08);
+  --purple:#aa00ff;--text:#f0f0f0;--text2:#888;--text3:#444;
+  --sidebar:220px;--radius:6px;
+}
+body.theme-light{--bg:#f0f2f5;--surface:#fff;--card:#fafafa;--border:#e0e0e0;--border2:#d0d0d0;--accent:#00a854;--accent-dim:rgba(0,168,84,0.08);--accent-dim2:rgba(0,168,84,0.16);--red:#e53935;--red-dim:rgba(229,57,53,0.08);--yellow:#f57c00;--yellow-dim:rgba(245,124,0,0.08);--blue:#1565c0;--blue-dim:rgba(21,101,192,0.08);--purple:#7b1fa2;--text:#111;--text2:#555;--text3:#aaa}
+body.theme-midnight{--bg:#0d1117;--surface:#161b22;--card:#1c2230;--border:#21262d;--border2:#30363d;--accent:#58a6ff;--accent-dim:rgba(88,166,255,0.08);--accent-dim2:rgba(88,166,255,0.16);--red:#f85149;--red-dim:rgba(248,81,73,0.08);--yellow:#e3b341;--yellow-dim:rgba(227,179,65,0.08);--blue:#388bfd;--blue-dim:rgba(56,139,253,0.08);--purple:#bc8cff;--text:#c9d1d9;--text2:#8b949e;--text3:#3d444d}
+body.theme-vibes{--bg:#1a0a2e;--surface:#220d3b;--card:#2a1048;--border:#3d1a5e;--border2:#4e2272;--accent:#e040fb;--accent-dim:rgba(224,64,251,0.08);--accent-dim2:rgba(224,64,251,0.18);--red:#ff5252;--red-dim:rgba(255,82,82,0.08);--yellow:#ffd740;--yellow-dim:rgba(255,215,64,0.08);--blue:#40c4ff;--blue-dim:rgba(64,196,255,0.08);--purple:#ce93d8;--text:#ede7f6;--text2:#b39ddb;--text3:#6a4c8c}
+body.theme-matrix{--bg:#000;--surface:#001a00;--card:#002200;--border:#003300;--border2:#004400;--accent:#00ff41;--accent-dim:rgba(0,255,65,0.07);--accent-dim2:rgba(0,255,65,0.15);--red:#f00;--red-dim:rgba(255,0,0,0.08);--yellow:#aff00;--yellow-dim:rgba(170,255,0,0.08);--blue:#0fa;--blue-dim:rgba(0,255,170,0.08);--purple:#00ff41;--text:#00ff41;--text2:#00aa2a;--text3:#004d12}
+body.theme-sunset{--bg:#1a0a00;--surface:#240e00;--card:#2e1200;--border:#3d1f00;--border2:#4e2a00;--accent:#ff6b35;--accent-dim:rgba(255,107,53,0.08);--accent-dim2:rgba(255,107,53,0.18);--red:#ff1744;--red-dim:rgba(255,23,68,0.08);--yellow:#ffca28;--yellow-dim:rgba(255,202,40,0.08);--blue:#ff6090;--blue-dim:rgba(255,96,144,0.08);--purple:#ea80fc;--text:#fff3e0;--text2:#ffb74d;--text3:#6d3a00}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;display:flex;font-size:14px}
+
+.sidebar{width:var(--sidebar);height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;z-index:10}
+.logo{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+.logo-text{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--accent);line-height:1}
+.logo-sub{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;margin-top:2px}
+.nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.nav-section{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;padding:16px 12px 6px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius);cursor:pointer;transition:all 0.15s;color:var(--text2);font-weight:500;font-size:13px;border:1px solid transparent}
+.nav-item:hover{background:var(--card);color:var(--text);border-color:var(--border)}
+.nav-item.active{background:var(--accent-dim);color:var(--accent);border-color:rgba(0,230,118,0.2)}
+.nav-icon{font-size:15px;width:18px;text-align:center}
+.phase-badge{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:9px;background:var(--accent-dim2);color:var(--accent);padding:2px 6px;border-radius:20px}
+.quick-links{padding:12px 8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.quick-link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius);cursor:pointer;color:var(--text2);font-size:12px;transition:all 0.15s;text-decoration:none;border:1px solid transparent}
+.quick-link:hover{background:var(--card);color:var(--text);border-color:var(--border)}
+.quick-link-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+
+.theme-switcher{padding:10px 8px 12px;border-top:1px solid var(--border)}
+.theme-switcher-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;padding:0 4px 8px;display:block}
+.theme-dots{display:flex;gap:6px;padding:0 4px;flex-wrap:wrap}
+.theme-dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:transform 0.15s,border-color 0.15s;flex-shrink:0}
+.theme-dot:hover{transform:scale(1.2)}
+.theme-dot.active{border-color:var(--text);transform:scale(1.15)}
+
+.main{flex:1;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+.topbar{height:52px;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0;background:var(--surface)}
+.page-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--text)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.date-badge{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3)}
+.phase-indicator{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;border-radius:20px;border:1px solid rgba(255,179,0,0.3);color:var(--yellow);background:var(--yellow-dim)}
+.content{flex:1;overflow-y:auto;padding:24px}
+.view{display:none}
+.view.active{display:block}
+
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;position:relative;overflow:hidden;transition:border-color 0.2s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat-card.green::before{background:var(--accent)}
+.stat-card.red::before{background:var(--red)}
+.stat-card.yellow::before{background:var(--yellow)}
+.stat-card.blue::before{background:var(--blue)}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.stat-value{font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1;color:var(--text)}
+.stat-value.green{color:var(--accent)}
+.stat-value.red{color:var(--red)}
+.stat-value.yellow{color:var(--yellow)}
+.stat-sub{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);margin-top:6px}
+.dashboard-grid{display:grid;grid-template-columns:1fr 320px;gap:16px}
+.chart-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.card-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.card-title-dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.phase-tracker{display:flex;flex-direction:column;gap:8px}
+.phase-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);transition:all 0.2s}
+.phase-item.current{border-color:rgba(255,179,0,0.3);background:var(--yellow-dim)}
+.phase-item.done{border-color:rgba(0,230,118,0.2);background:var(--accent-dim)}
+.phase-circle{width:28px;height:28px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10px;flex-shrink:0;color:var(--text3)}
+.phase-item.current .phase-circle{border-color:var(--yellow);color:var(--yellow)}
+.phase-item.done .phase-circle{border-color:var(--accent);background:var(--accent-dim2);color:var(--accent)}
+.phase-info{flex:1}
+.phase-name{font-size:12px;font-weight:700}
+.phase-period{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);margin-top:2px}
+.trades-mini{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-top:16px}
+.trade-row{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--border);font-size:13px;transition:background 0.1s}
+.trade-row:last-child{border-bottom:none}
+.trade-row:hover{background:var(--surface)}
+.trade-dir{font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700}
+.trade-dir.long{background:var(--accent-dim2);color:var(--accent)}
+.trade-dir.short{background:var(--red-dim);color:var(--red)}
+.trade-pair{font-weight:600;flex:1}
+.trade-pnl{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
+.trade-pnl.pos{color:var(--accent)}
+.trade-pnl.neg{color:var(--red)}
+.trade-date{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)}
+
+.journal-layout{display:grid;grid-template-columns:380px 1fr;gap:16px;height:calc(100vh - 52px - 48px)}
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;overflow-y:auto;height:100%}
+.form-title{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;margin-bottom:16px;color:var(--accent)}
+.form-group{margin-bottom:14px}
+.form-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:13px;padding:9px 12px;outline:none;transition:border-color 0.2s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent)}
+.form-select option{background:var(--surface)}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.emotion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.emotion-btn{padding:7px;border-radius:var(--radius);border:1px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer;font-size:12px;text-align:center;transition:all 0.15s}
+.emotion-btn:hover,.emotion-btn.selected{border-color:var(--accent);background:var(--accent-dim);color:var(--accent)}
+.btn-primary{width:100%;padding:11px;background:var(--accent);color:#000;border:none;border-radius:var(--radius);font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;cursor:pointer;transition:opacity 0.2s;margin-top:8px}
+.btn-primary:hover{opacity:0.85}
+.btn-secondary{padding:8px 16px;background:transparent;color:var(--text2);border:1px solid var(--border2);border-radius:var(--radius);font-family:'Cabinet Grotesk',sans-serif;font-size:12px;cursor:pointer;transition:all 0.15s}
+.btn-secondary:hover{border-color:var(--text2);color:var(--text)}
+.trades-table-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;height:100%;display:flex;flex-direction:column}
+.table-header{display:grid;grid-template-columns:70px 90px 80px 70px 70px 80px 70px 1fr 40px;padding:10px 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+.th{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:1px;text-transform:uppercase}
+.table-body{flex:1;overflow-y:auto}
+.trade-entry{display:grid;grid-template-columns:70px 90px 80px 70px 70px 80px 70px 1fr 40px;padding:10px 16px;border-bottom:1px solid var(--border);align-items:center;font-size:12px;transition:background 0.1s}
+.trade-entry:hover{background:var(--surface)}
+.td-mono{font-family:'JetBrains Mono',monospace;font-size:11px}
+.delete-btn{background:none;border:none;color:var(--text3);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:3px;transition:all 0.15s}
+.delete-btn:hover{color:var(--red);background:var(--red-dim)}
+.journal-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.j-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;text-align:center}
+.j-stat-val{font-family:'Bebas Neue',sans-serif;font-size:24px;line-height:1}
+.j-stat-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);margin-top:3px;letter-spacing:1px}
+
+.kanban-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;height:calc(100vh - 52px - 48px - 60px)}
+.kanban-col{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.kanban-col-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-shrink:0}
+.col-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.col-name{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text2);flex:1}
+.col-count{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3);background:var(--surface);padding:2px 7px;border-radius:20px}
+.kanban-cards{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:60px}
+.kanban-cards.drag-over{background:var(--accent-dim);border:1px dashed var(--accent);border-radius:var(--radius)}
+.resource-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius);padding:12px;cursor:grab;transition:all 0.15s;user-select:none}
+.resource-card:active{cursor:grabbing;opacity:0.8}
+.resource-card:hover{transform:translateY(-1px)}
+.resource-card.dragging{opacity:0.4}
+.rc-type{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.rc-title{font-size:12px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.rc-url{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.rc-url:hover{color:var(--accent)}
+.rc-delete{float:right;background:none;border:none;color:var(--text3);cursor:pointer;font-size:13px;padding:0;margin-left:8px;transition:color 0.15s}
+.rc-delete:hover{color:var(--red)}
+.add-resource-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:16px;display:none}
+.add-resource-form.open{display:block}
+
+.notes-layout{display:grid;grid-template-columns:260px 1fr;gap:12px;height:calc(100vh - 52px - 48px)}
+.notes-list{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.notes-list-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.notes-list-title{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text2);letter-spacing:2px;text-transform:uppercase}
+.btn-icon{background:var(--accent-dim);border:1px solid rgba(0,230,118,0.2);color:var(--accent);border-radius:var(--radius);padding:4px 8px;cursor:pointer;font-size:14px;transition:all 0.15s}
+.btn-icon:hover{background:var(--accent-dim2)}
+.notes-items{flex:1;overflow-y:auto}
+.note-item{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.1s}
+.note-item:hover{background:var(--surface)}
+.note-item.active{background:var(--accent-dim);border-left:2px solid var(--accent)}
+.note-item-title{font-size:13px;font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-item-preview{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-item-date{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);margin-top:4px}
+.note-editor-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden}
+.note-editor-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.note-title-input{flex:1;background:none;border:none;color:var(--text);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;outline:none}
+.note-title-input::placeholder{color:var(--text3)}
+.note-tags{display:flex;gap:6px;flex-wrap:wrap}
+.note-tag{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:20px;border:1px solid;cursor:pointer}
+.tag-setup{color:var(--accent);border-color:rgba(0,230,118,0.3);background:var(--accent-dim)}
+.tag-psychology{color:var(--purple);border-color:rgba(170,0,255,0.3);background:rgba(170,0,255,0.08)}
+.tag-risk{color:var(--red);border-color:rgba(255,61,61,0.3);background:var(--red-dim)}
+.tag-general{color:var(--text2);border-color:var(--border2);background:var(--surface)}
+.note-textarea{flex:1;background:none;border:none;color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-size:14px;line-height:1.8;padding:20px;outline:none;resize:none}
+.note-textarea::placeholder{color:var(--text3)}
+
+.capital-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.capital-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.capital-total{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;color:var(--accent);margin:12px 0}
+.capital-breakdown{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.breakdown-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border)}
+.breakdown-label{font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.breakdown-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700}
+.capital-input-row{display:flex;gap:8px;margin-top:16px}
+.progress-section{margin-top:16px}
+.progress-item{margin-bottom:14px}
+.progress-header{display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px}
+.progress-bar-bg{height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;border-radius:3px;transition:width 0.8s ease}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+.empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:var(--text3);text-align:center}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:0.4}
+.empty-text{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px}
+.topbar-btn{padding:6px 14px;background:var(--accent-dim);border:1px solid rgba(0,230,118,0.2);color:var(--accent);border-radius:var(--radius);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1px;cursor:pointer;transition:all 0.15s;text-transform:uppercase}
+.topbar-btn:hover{background:var(--accent-dim2)}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-text">TRADE OS</div>
+    <div class="logo-sub">// Prince • YourWeb</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Principal</div>
+    <div class="nav-item active" id="nav-dashboard" onclick="nav('dashboard')"><span class="nav-icon">⬛</span> Dashboard</div>
+    <div class="nav-item" id="nav-journal" onclick="nav('journal')"><span class="nav-icon">📋</span> Journal Trades</div>
+    <div class="nav-item" id="nav-capital" onclick="nav('capital')"><span class="nav-icon">💰</span> Capital & Bank</div>
+    <div class="nav-section">Formation</div>
+    <div class="nav-item" id="nav-resources" onclick="nav('resources')"><span class="nav-icon">📚</span> Ressources<span class="phase-badge">KANBAN</span></div>
+    <div class="nav-item" id="nav-notes" onclick="nav('notes')"><span class="nav-icon">📝</span> Notes</div>
+    <div class="nav-item" id="nav-roadmap" onclick="nav('roadmap')"><span class="nav-icon">🗺</span> Roadmap</div>
+    <div class="nav-item" id="nav-glossary" onclick="nav('glossary')"><span class="nav-icon">🔤</span> Jargon<span class="phase-badge">LEXIQUE</span></div>
+  </nav>
+  <div class="quick-links">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:2px;padding:4px 12px 8px">RACCOURCIS</div>
+    <a class="quick-link" href="https://tradingview.com" target="_blank"><span class="quick-link-dot" style="background:#2979ff"></span>TradingView</a>
+    <a class="quick-link" href="https://www.youtube.com/results?search_query=trading+debutant+francais" target="_blank"><span class="quick-link-dot" style="background:#ff3d3d"></span>YouTube Trading</a>
+    <a class="quick-link" href="https://ftmo.com" target="_blank"><span class="quick-link-dot" style="background:#ffb300"></span>FTMO</a>
+    <a class="quick-link" href="https://www.investing.com/economic-calendar/" target="_blank"><span class="quick-link-dot" style="background:#aa00ff"></span>Calendrier Éco</a>
+  </div>
+  <div class="theme-switcher">
+    <span class="theme-switcher-label">THÈME</span>
+    <div class="theme-dots">
+      <div class="theme-dot active" id="dot-dark"     onclick="setTheme('dark')"     title="Dark"       style="background:linear-gradient(135deg,#080808,#00e676)"></div>
+      <div class="theme-dot"        id="dot-light"    onclick="setTheme('light')"    title="Light"      style="background:linear-gradient(135deg,#f0f2f5,#00a854)"></div>
+      <div class="theme-dot"        id="dot-midnight" onclick="setTheme('midnight')" title="Midnight"   style="background:linear-gradient(135deg,#0d1117,#58a6ff)"></div>
+      <div class="theme-dot"        id="dot-vibes"    onclick="setTheme('vibes')"    title="Good Vibes" style="background:linear-gradient(135deg,#1a0a2e,#e040fb)"></div>
+      <div class="theme-dot"        id="dot-matrix"   onclick="setTheme('matrix')"   title="Matrix"     style="background:linear-gradient(135deg,#000,#00ff41)"></div>
+      <div class="theme-dot"        id="dot-sunset"   onclick="setTheme('sunset')"   title="Sunset"     style="background:linear-gradient(135deg,#1a0a00,#ff6b35)"></div>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">DASHBOARD</div>
+    <div class="topbar-right">
+      <div class="date-badge" id="currentDate"></div>
+      <button class="topbar-btn" onclick="exportData()" title="Exporter toutes tes données en JSON">⬇ EXPORT</button>
+      <label class="topbar-btn" style="cursor:pointer" title="Importer un fichier de sauvegarde JSON">⬆ IMPORT<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label>
+      <div class="phase-indicator" id="phaseIndicator">📚 PHASE 1 — FORMATION</div>
+    </div>
+  </div>
+  <div class="content">
+
+    <div id="view-dashboard" class="view active">
+      <div class="stats-grid">
+        <div class="stat-card green"><div class="stat-label">Capital Total</div><div class="stat-value green" id="dash-capital">0 €</div><div class="stat-sub">Épargne + Trading</div></div>
+        <div class="stat-card" id="dash-pnl-card"><div class="stat-label">P&L Total</div><div class="stat-value" id="dash-pnl">0 €</div><div class="stat-sub">Depuis le début</div></div>
+        <div class="stat-card yellow"><div class="stat-label">Win Rate</div><div class="stat-value yellow" id="dash-winrate">—</div><div class="stat-sub" id="dash-trades-count">0 trades</div></div>
+        <div class="stat-card blue"><div class="stat-label">Mois en cours</div><div class="stat-value" id="dash-month-pnl">0 €</div><div class="stat-sub">P&L ce mois</div></div>
+      </div>
+      <div class="dashboard-grid">
+        <div>
+          <div class="chart-card" style="margin-bottom:12px">
+            <div class="card-title"><span class="card-title-dot"></span>COURBE D'ÉQUITÉ</div>
+            <canvas id="equityCurve" style="width:100%;height:160px;display:block"></canvas>
+            <div id="chart-empty" style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);text-align:center;margin-top:8px">Ajoute des trades pour voir ta courbe</div>
+          </div>
+          <div class="trades-mini">
+            <div class="card-title" style="padding:14px 16px;border-bottom:1px solid var(--border);margin-bottom:0"><span class="card-title-dot"></span>DERNIERS TRADES</div>
+            <div id="recent-trades-list"><div class="empty-state" style="padding:30px"><div class="empty-icon">📊</div><div class="empty-text">Pas encore de trades</div></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="chart-card">
+            <div class="card-title"><span class="card-title-dot" style="background:var(--yellow)"></span>ROADMAP PHASES</div>
+            <div class="phase-tracker" id="dash-phases"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-journal" class="view">
+      <div class="journal-stats" id="journal-stats-row"></div>
+      <div class="journal-layout">
+        <div class="form-card">
+          <div class="form-title">+ NOUVEAU TRADE</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date" id="t-date"></div>
+            <div class="form-group"><label class="form-label">Heure</label><input class="form-input" type="time" id="t-time"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Actif</label>
+              <select class="form-select" id="t-asset"><option>EUR/USD</option><option>Nasdaq</option><option>GBP/USD</option><option>Gold</option><option>BTC/USD</option><option>Autre</option></select>
+            </div>
+            <div class="form-group"><label class="form-label">Direction</label>
+              <select class="form-select" id="t-dir"><option value="long">LONG (Achat)</option><option value="short">SHORT (Vente)</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Entrée</label><input class="form-input" type="number" step="any" placeholder="0.00" id="t-entry"></div>
+            <div class="form-group"><label class="form-label">Sortie</label><input class="form-input" type="number" step="any" placeholder="0.00" id="t-exit"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Stop Loss</label><input class="form-input" type="number" step="any" placeholder="0.00" id="t-sl"></div>
+            <div class="form-group"><label class="form-label">Take Profit</label><input class="form-input" type="number" step="any" placeholder="0.00" id="t-tp"></div>
+          </div>
+          <div class="form-group"><label class="form-label">P&L (€)</label><input class="form-input" type="number" step="any" placeholder="+10.50 ou -5.20" id="t-pnl"></div>
+          <div class="form-group"><label class="form-label">Setup utilisé</label><input class="form-input" type="text" placeholder="ex: rebond support H4" id="t-setup"></div>
+          <div class="form-group">
+            <label class="form-label">Émotion avant le trade</label>
+            <div class="emotion-grid">
+              <div class="emotion-btn" onclick="selectEmotion(this,'😤 Confiant')">😤 Confiant</div>
+              <div class="emotion-btn" onclick="selectEmotion(this,'😰 Stressé')">😰 Stressé</div>
+              <div class="emotion-btn" onclick="selectEmotion(this,'😐 Neutre')">😐 Neutre</div>
+              <div class="emotion-btn" onclick="selectEmotion(this,'🤑 FOMO')">🤑 FOMO</div>
+              <div class="emotion-btn" onclick="selectEmotion(this,'😤 Revanche')">😤 Revanche</div>
+              <div class="emotion-btn" onclick="selectEmotion(this,'🎯 Focus')">🎯 Focus</div>
+            </div>
+          </div>
+          <div class="form-group"><label class="form-label">Notes / Analyse</label><textarea class="form-textarea" placeholder="Pourquoi ce trade ? Qu'est-ce qui s'est passé ?" id="t-notes"></textarea></div>
+          <button class="btn-primary" onclick="saveTrade()">ENREGISTRER LE TRADE</button>
+        </div>
+        <div style="overflow:hidden;height:100%">
+          <div class="trades-table-card">
+            <div class="table-header">
+              <span class="th">Date</span><span class="th">Actif</span><span class="th">Dir.</span><span class="th">Entrée</span><span class="th">Sortie</span><span class="th">Setup</span><span class="th">P&L</span><span class="th">Notes</span><span class="th"></span>
+            </div>
+            <div class="table-body" id="trades-table-body"><div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">Aucun trade enregistré</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-capital" class="view">
+      <div class="capital-grid">
+        <div class="capital-card">
+          <div class="card-title"><span class="card-title-dot"></span>CAPITAL TOTAL</div>
+          <div class="capital-total" id="cap-total">0 €</div>
+          <div class="capital-breakdown">
+            <div class="breakdown-row"><span class="breakdown-label"><span style="width:8px;height:8px;background:var(--accent);border-radius:50%;display:inline-block"></span>Épargne (Livret A)</span><span class="breakdown-val" id="cap-savings">0 €</span></div>
+            <div class="breakdown-row"><span class="breakdown-label"><span style="width:8px;height:8px;background:var(--blue);border-radius:50%;display:inline-block"></span>Capital Trading</span><span class="breakdown-val" id="cap-trading">0 €</span></div>
+            <div class="breakdown-row"><span class="breakdown-label"><span style="width:8px;height:8px;background:var(--yellow);border-radius:50%;display:inline-block"></span>P&L Réalisé</span><span class="breakdown-val" id="cap-pnl-total">0 €</span></div>
+          </div>
+          <div class="capital-input-row">
+            <input class="form-input" type="number" placeholder="Montant (€)" id="cap-input-val" style="flex:1">
+            <select class="form-select" id="cap-input-type" style="width:140px">
+              <option value="savings">→ Épargne</option><option value="trading">→ Trading</option><option value="withdraw">← Retrait</option>
+            </select>
+            <button class="btn-primary" style="width:auto;padding:9px 16px;margin-top:0;font-size:13px" onclick="addCapital()">OK</button>
+          </div>
+        </div>
+        <div class="capital-card">
+          <div class="card-title"><span class="card-title-dot" style="background:var(--yellow)"></span>OBJECTIFS</div>
+          <div class="progress-section" id="progress-section"></div>
+          <div style="margin-top:20px">
+            <div class="card-title" style="margin-bottom:12px"><span class="card-title-dot" style="background:var(--blue)"></span>HISTORIQUE</div>
+            <div id="cap-history" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-resources" class="view">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+        <button class="topbar-btn" onclick="openAddResource()">+ AJOUTER UNE RESSOURCE</button>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)">Drag & drop entre colonnes</span>
+      </div>
+      <div id="add-resource-modal" class="add-resource-form">
+        <div class="form-title" style="font-size:15px;margin-bottom:12px">NOUVELLE RESSOURCE</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Titre</label><input class="form-input" type="text" id="r-title" placeholder="Nom de la ressource"></div>
+          <div class="form-group"><label class="form-label">Type</label>
+            <select class="form-select" id="r-type"><option value="🎥 Vidéo">🎥 Vidéo</option><option value="📖 Article">📖 Article</option><option value="📚 Livre">📚 Livre</option><option value="🎙 Podcast">🎙 Podcast</option><option value="🔧 Outil">🔧 Outil</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">URL (optionnel)</label><input class="form-input" type="url" id="r-url" placeholder="https://..."></div>
+        <div class="form-row" style="margin-top:8px">
+          <button class="btn-primary" style="margin-top:0" onclick="saveResource()">AJOUTER</button>
+          <button class="btn-secondary" onclick="closeAddResource()">Annuler</button>
+        </div>
+      </div>
+      <div class="kanban-board">
+        <div class="kanban-col" ondragover="dragOver(event)" ondrop="drop(event,'todo')">
+          <div class="kanban-col-header"><span class="col-dot" style="background:var(--text3)"></span><span class="col-name">À REGARDER</span><span class="col-count" id="count-todo">0</span></div>
+          <div class="kanban-cards" id="col-todo"></div>
+        </div>
+        <div class="kanban-col" ondragover="dragOver(event)" ondrop="drop(event,'inprogress')">
+          <div class="kanban-col-header"><span class="col-dot" style="background:var(--yellow)"></span><span class="col-name">EN COURS</span><span class="col-count" id="count-inprogress">0</span></div>
+          <div class="kanban-cards" id="col-inprogress"></div>
+        </div>
+        <div class="kanban-col" ondragover="dragOver(event)" ondrop="drop(event,'done')">
+          <div class="kanban-col-header"><span class="col-dot" style="background:var(--accent)"></span><span class="col-name">TERMINÉ</span><span class="col-count" id="count-done">0</span></div>
+          <div class="kanban-cards" id="col-done"></div>
+        </div>
+        <div class="kanban-col" ondragover="dragOver(event)" ondrop="drop(event,'ref')">
+          <div class="kanban-col-header"><span class="col-dot" style="background:var(--blue)"></span><span class="col-name">RÉFÉRENCE</span><span class="col-count" id="count-ref">0</span></div>
+          <div class="kanban-cards" id="col-ref"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-notes" class="view">
+      <div class="notes-layout">
+        <div class="notes-list">
+          <div class="notes-list-header"><span class="notes-list-title">MES NOTES</span><button class="btn-icon" onclick="newNote()">+</button></div>
+          <div class="notes-items" id="notes-list"></div>
+        </div>
+        <div class="note-editor-card">
+          <div class="note-editor-header">
+            <input class="note-title-input" id="note-title" placeholder="TITRE DE LA NOTE..." oninput="saveCurrentNote()">
+            <div class="note-tags">
+              <span class="note-tag tag-setup" onclick="setNoteTag('setup')">setup</span>
+              <span class="note-tag tag-psychology" onclick="setNoteTag('psychology')">psychologie</span>
+              <span class="note-tag tag-risk" onclick="setNoteTag('risk')">risk</span>
+              <span class="note-tag tag-general" onclick="setNoteTag('general')">général</span>
+            </div>
+            <button class="btn-secondary" onclick="deleteNote()">Suppr.</button>
+          </div>
+          <textarea class="note-textarea" id="note-body" placeholder="Commence à écrire..." oninput="saveCurrentNote()"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-glossary" class="view">
+      <div style="display:flex;gap:10px;margin-bottom:20px;align-items:center;flex-wrap:wrap">
+        <input class="form-input" type="text" id="glossary-search" placeholder="🔍 Chercher un mot..." oninput="filterGlossary()" style="max-width:300px">
+        <div id="glossary-cat-filters" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
+      <div id="glossary-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px"></div>
+    </div>
+
+    <div id="view-roadmap" class="view">
+      <div style="max-width:700px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);margin-bottom:24px">Clique sur une phase pour changer son statut</div>
+        <div id="roadmap-phases"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+// ── STATE ──────────────────────────────────────────
+let state = {
+  trades:[], notes:[], resources:[],
+  capital:{savings:0,trading:0,history:[]},
+  phases:[
+    {id:1,name:'Formation Pure',period:'Mois 1 — 3',status:'todo',desc:'Apprendre les bases. TradingView, analyse technique, setup unique. Zéro trade réel.'},
+    {id:2,name:'Paper Trading',period:'Mois 4 — 6',status:'todo',desc:'60+ trades simulés. Journal de chaque trade. Stats positives avant de passer à la suite.'},
+    {id:3,name:'Argent Réel',period:'Mois 7 — 12',status:'todo',desc:"500€ max de capital réel. Mêmes règles qu'en paper. Si -30% → retour phase 2."},
+    {id:4,name:'Scale Up',period:'Mois 13 — 24',status:'todo',desc:'Augmentation progressive. Explorer les prop firms (FTMO). Objectif 5-40k€.'},
+  ],
+  currentNote:null, currentEmotion:'',
+};
+
+function loadState(){
+  try{const s=localStorage.getItem('tradeos-v3');if(s)state={...state,...JSON.parse(s)};}catch(e){}
+}
+function saveState(){ localStorage.setItem('tradeos-v3',JSON.stringify(state)); }
+
+// ── THEMES ────────────────────────────────────────
+function setTheme(name){
+  ['dark','light','midnight','vibes','matrix','sunset'].forEach(t=>document.body.classList.remove('theme-'+t));
+  if(name!=='dark') document.body.classList.add('theme-'+name);
+  document.querySelectorAll('.theme-dot').forEach(d=>d.classList.remove('active'));
+  const dot=document.getElementById('dot-'+name);
+  if(dot) dot.classList.add('active');
+  localStorage.setItem('tradeos-theme',name);
+}
+
+// ── NAV ───────────────────────────────────────────
+const PAGE_TITLES={dashboard:'DASHBOARD',journal:'JOURNAL DE TRADES',capital:'CAPITAL & BANK',resources:'RESSOURCES',notes:'NOTES',roadmap:'ROADMAP',glossary:'JARGON DU TRADING'};
+
+function nav(page){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const view=document.getElementById('view-'+page);
+  const navEl=document.getElementById('nav-'+page);
+  if(view) view.classList.add('active');
+  if(navEl) navEl.classList.add('active');
+  document.getElementById('pageTitle').textContent=PAGE_TITLES[page]||page;
+  if(page==='dashboard') renderDashboard();
+  if(page==='journal') renderJournal();
+  if(page==='capital') renderCapital();
+  if(page==='resources') renderResources();
+  if(page==='notes') renderNotes();
+  if(page==='roadmap') renderRoadmap();
+  if(page==='glossary') renderGlossary();
+}
+
+// ── DATE ──────────────────────────────────────────
+function initDate(){
+  const now=new Date();
+  document.getElementById('currentDate').textContent=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  const d=document.getElementById('t-date');const t=document.getElementById('t-time');
+  if(d) d.value=now.toISOString().split('T')[0];
+  if(t) t.value=now.toTimeString().slice(0,5);
+}
+
+// ── DASHBOARD ─────────────────────────────────────
+function renderDashboard(){
+  const trades=state.trades;
+  const pnl=trades.reduce((s,t)=>s+(parseFloat(t.pnl)||0),0);
+  const wins=trades.filter(t=>parseFloat(t.pnl)>0).length;
+  const wr=trades.length?Math.round(wins/trades.length*100):null;
+  const total=state.capital.savings+state.capital.trading+pnl;
+  const now=new Date();
+  const mPnl=trades.filter(t=>{const d=new Date(t.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();}).reduce((s,t)=>s+(parseFloat(t.pnl)||0),0);
+
+  document.getElementById('dash-capital').textContent=total.toFixed(0)+' €';
+  document.getElementById('dash-pnl').textContent=(pnl>=0?'+':'')+pnl.toFixed(2)+' €';
+  document.getElementById('dash-pnl').className='stat-value '+(pnl>=0?'green':'red');
+  document.getElementById('dash-pnl-card').className='stat-card '+(pnl>=0?'green':'red');
+  document.getElementById('dash-winrate').textContent=wr!==null?wr+'%':'—';
+  document.getElementById('dash-trades-count').textContent=trades.length+' trades';
+  document.getElementById('dash-month-pnl').textContent=(mPnl>=0?'+':'')+mPnl.toFixed(2)+' €';
+  document.getElementById('dash-month-pnl').className='stat-value '+(mPnl>=0?'green':'red');
+
+  const recent=[...trades].reverse().slice(0,5);
+  const el=document.getElementById('recent-trades-list');
+  el.innerHTML=recent.length?recent.map(t=>{const p=parseFloat(t.pnl)||0;return`<div class="trade-row"><span class="trade-dir ${t.dir}">${t.dir.toUpperCase()}</span><span class="trade-pair">${t.asset}</span><span class="trade-pnl ${p>=0?'pos':'neg'}">${p>=0?'+':''}${p.toFixed(2)}€</span><span class="trade-date">${t.date}</span></div>`;}).join(''):'<div class="empty-state" style="padding:30px"><div class="empty-icon">📊</div><div class="empty-text">Pas encore de trades</div></div>';
+
+  drawEquityCurve();
+
+  document.getElementById('dash-phases').innerHTML=state.phases.map(p=>{
+    const cls=p.status==='done'?'done':p.status==='inprogress'?'current':'';
+    const icon=p.status==='done'?'✓':p.status==='inprogress'?'▶':p.id;
+    return`<div class="phase-item ${cls}"><div class="phase-circle">${icon}</div><div class="phase-info"><div class="phase-name">${p.name}</div><div class="phase-period">${p.period}</div></div></div>`;
+  }).join('');
+
+  const active=state.phases.find(p=>p.status==='inprogress')||state.phases.find(p=>p.status==='todo');
+  if(active) document.getElementById('phaseIndicator').textContent=`📚 PHASE ${active.id} — ${active.name.toUpperCase()}`;
+}
+
+function drawEquityCurve(){
+  const canvas=document.getElementById('equityCurve');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth*devicePixelRatio;
+  canvas.height=160*devicePixelRatio;
+  ctx.scale(devicePixelRatio,devicePixelRatio);
+  const W=canvas.offsetWidth,H=160;
+  ctx.clearRect(0,0,W,H);
+  const trades=[...state.trades].sort((a,b)=>new Date(a.date)-new Date(b.date));
+  if(trades.length<2){document.getElementById('chart-empty').style.display='block';return;}
+  document.getElementById('chart-empty').style.display='none';
+  let cum=0;
+  const pts=[0,...trades.map(t=>{cum+=parseFloat(t.pnl)||0;return cum;})];
+  const mn=Math.min(...pts),mx=Math.max(...pts),rng=mx-mn||1,pad=20;
+  const toX=i=>pad+(i/(pts.length-1))*(W-pad*2);
+  const toY=v=>H-pad-((v-mn)/rng)*(H-pad*2);
+  ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;
+  for(let i=0;i<4;i++){const y=pad+i*(H-pad*2)/3;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-pad,y);ctx.stroke();}
+  ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(255,255,255,0.08)';
+  const zy=toY(0);ctx.beginPath();ctx.moveTo(pad,zy);ctx.lineTo(W-pad,zy);ctx.stroke();ctx.setLineDash([]);
+  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,230,118,0.2)');g.addColorStop(1,'rgba(0,230,118,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(toX(0),toY(pts[0]));pts.forEach((v,i)=>ctx.lineTo(toX(i),toY(v)));
+  ctx.lineTo(toX(pts.length-1),H);ctx.lineTo(toX(0),H);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#00e676';ctx.lineWidth=2;ctx.lineJoin='round';ctx.beginPath();
+  pts.forEach((v,i)=>i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)));ctx.stroke();
+  ctx.fillStyle='#00e676';ctx.beginPath();ctx.arc(toX(pts.length-1),toY(pts[pts.length-1]),4,0,Math.PI*2);ctx.fill();
+}
+
+// ── JOURNAL ───────────────────────────────────────
+function selectEmotion(el,val){
+  document.querySelectorAll('.emotion-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');state.currentEmotion=val;
+}
+function saveTrade(){
+  const trade={id:Date.now(),date:document.getElementById('t-date').value,time:document.getElementById('t-time').value,asset:document.getElementById('t-asset').value,dir:document.getElementById('t-dir').value,entry:document.getElementById('t-entry').value,exit:document.getElementById('t-exit').value,sl:document.getElementById('t-sl').value,tp:document.getElementById('t-tp').value,pnl:document.getElementById('t-pnl').value,setup:document.getElementById('t-setup').value,emotion:state.currentEmotion,notes:document.getElementById('t-notes').value};
+  if(!trade.date||!trade.pnl){alert('Remplis au minimum : date et P&L');return;}
+  state.trades.push(trade);saveState();renderJournal();
+  ['t-entry','t-exit','t-sl','t-tp','t-pnl','t-setup','t-notes'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.emotion-btn').forEach(b=>b.classList.remove('selected'));state.currentEmotion='';
+}
+function deleteTrade(id){state.trades=state.trades.filter(t=>t.id!==id);saveState();renderJournal();}
+function renderJournal(){
+  const trades=state.trades;
+  const wins=trades.filter(t=>parseFloat(t.pnl)>0);
+  const losses=trades.filter(t=>parseFloat(t.pnl)<0);
+  const pnl=trades.reduce((s,t)=>s+(parseFloat(t.pnl)||0),0);
+  const avgW=wins.length?wins.reduce((s,t)=>s+parseFloat(t.pnl),0)/wins.length:0;
+  const avgL=losses.length?losses.reduce((s,t)=>s+parseFloat(t.pnl),0)/losses.length:0;
+  const rr=avgL?Math.abs(avgW/avgL).toFixed(2):'—';
+  document.getElementById('journal-stats-row').innerHTML=[
+    {val:trades.length,lbl:'TRADES',c:'var(--text)'},
+    {val:wins.length+'W / '+losses.length+'L',lbl:'WIN/LOSS',c:'var(--text)'},
+    {val:trades.length?Math.round(wins.length/trades.length*100)+'%':'—',lbl:'WIN RATE',c:wins.length/trades.length>0.5?'var(--accent)':'var(--red)'},
+    {val:(pnl>=0?'+':'')+pnl.toFixed(2)+'€',lbl:'P&L TOTAL',c:pnl>=0?'var(--accent)':'var(--red)'},
+    {val:rr+'R',lbl:'RISK/REWARD',c:'var(--yellow)'},
+  ].map(s=>`<div class="j-stat"><div class="j-stat-val" style="color:${s.c}">${s.val}</div><div class="j-stat-lbl">${s.lbl}</div></div>`).join('');
+  const tbody=document.getElementById('trades-table-body');
+  if(!trades.length){tbody.innerHTML='<div class="empty-state"><div class="empty-icon">📋</div><div class="empty-text">Aucun trade</div></div>';return;}
+  tbody.innerHTML=[...trades].reverse().map(t=>{const p=parseFloat(t.pnl)||0;return`<div class="trade-entry"><span class="td-mono" style="font-size:10px">${t.date}</span><span style="font-weight:600">${t.asset}</span><span class="trade-dir ${t.dir}">${t.dir.toUpperCase()}</span><span class="td-mono">${t.entry||'—'}</span><span class="td-mono">${t.exit||'—'}</span><span style="font-size:11px;color:var(--text2)">${t.setup||'—'}</span><span class="td-mono" style="font-weight:700;color:${p>=0?'var(--accent)':'var(--red)'}">${p>=0?'+':''}${p.toFixed(2)}€</span><span style="font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.notes||'—'}</span><button class="delete-btn" onclick="deleteTrade(${t.id})">✕</button></div>`;}).join('');
+}
+
+// ── CAPITAL ───────────────────────────────────────
+function addCapital(){
+  const val=parseFloat(document.getElementById('cap-input-val').value);
+  const type=document.getElementById('cap-input-type').value;
+  if(!val||isNaN(val)) return;
+  const labels={savings:'Épargne ajoutée',trading:'Capital trading ajouté',withdraw:'Retrait'};
+  if(type==='savings') state.capital.savings+=val;
+  else if(type==='trading') state.capital.trading+=val;
+  else state.capital.savings=Math.max(0,state.capital.savings-val);
+  state.capital.history.unshift({date:new Date().toLocaleDateString('fr-FR'),label:labels[type],val:type==='withdraw'?-val:val});
+  document.getElementById('cap-input-val').value='';saveState();renderCapital();
+}
+function renderCapital(){
+  const{savings,trading,history}=state.capital;
+  const pnl=state.trades.reduce((s,t)=>s+(parseFloat(t.pnl)||0),0);
+  const total=savings+trading+pnl;
+  document.getElementById('cap-total').textContent=total.toFixed(2)+' €';
+  document.getElementById('cap-savings').textContent=savings.toFixed(2)+' €';
+  document.getElementById('cap-trading').textContent=trading.toFixed(2)+' €';
+  document.getElementById('cap-pnl-total').textContent=(pnl>=0?'+':'')+pnl.toFixed(2)+' €';
+  document.getElementById('cap-pnl-total').style.color=pnl>=0?'var(--accent)':'var(--red)';
+  const goals=[
+    {label:'Capital de départ (3 600€)',current:savings,target:3600,color:'var(--accent)'},
+    {label:'Phase 3 : Compte réel (500€)',current:trading,target:500,color:'var(--blue)'},
+    {label:'Objectif an 1 (5 000€)',current:total,target:5000,color:'var(--yellow)'},
+    {label:'Objectif an 2 (15 000€)',current:total,target:15000,color:'var(--purple)'},
+  ];
+  document.getElementById('progress-section').innerHTML=goals.map(g=>{const pct=Math.min(100,Math.round(g.current/g.target*100));return`<div class="progress-item"><div class="progress-header"><span style="color:var(--text2)">${g.label}</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:${g.color}">${pct}%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${pct}%;background:${g.color}"></div></div></div>`;}).join('');
+  const histEl=document.getElementById('cap-history');
+  histEl.innerHTML=history.length?history.slice(0,10).map(h=>`<div class="breakdown-row"><span class="breakdown-label" style="font-size:12px">${h.date} — ${h.label}</span><span class="breakdown-val" style="color:${h.val>=0?'var(--accent)':'var(--red)'}">${h.val>=0?'+':''}${h.val.toFixed(2)}€</span></div>`).join(''):'<div style="font-family:\'JetBrains Mono\',monospace;font-size:10px;color:var(--text3);padding:10px">Aucun mouvement</div>';
+}
+
+// ── KANBAN ────────────────────────────────────────
+let dragId=null;
+function openAddResource(){document.getElementById('add-resource-modal').classList.toggle('open');}
+function closeAddResource(){document.getElementById('add-resource-modal').classList.remove('open');}
+function saveResource(){
+  const title=document.getElementById('r-title').value.trim();
+  if(!title) return;
+  state.resources.push({id:Date.now(),title,type:document.getElementById('r-type').value,url:document.getElementById('r-url').value,col:'todo'});
+  document.getElementById('r-title').value='';document.getElementById('r-url').value='';
+  closeAddResource();saveState();renderResources();
+}
+function deleteResource(id){state.resources=state.resources.filter(r=>r.id!==id);saveState();renderResources();}
+function renderResources(){
+  ['todo','inprogress','done','ref'].forEach(col=>{
+    const items=state.resources.filter(r=>r.col===col);
+    document.getElementById('count-'+col).textContent=items.length;
+    document.getElementById('col-'+col).innerHTML=items.length?items.map(r=>`<div class="resource-card" draggable="true" data-id="${r.id}" ondragstart="dragStart(event,${r.id})" ondragend="dragEnd(event)"><button class="rc-delete" onclick="deleteResource(${r.id})">✕</button><div class="rc-type" style="color:var(--text2)">${r.type}</div><div class="rc-title">${r.title}</div>${r.url?`<div class="rc-url" onclick="window.open('${r.url}','_blank')">${r.url}</div>`:''}</div>`).join(''):'<div style="font-family:\'JetBrains Mono\',monospace;font-size:9px;color:var(--text3);padding:16px;text-align:center">Dépose ici</div>';
+  });
+}
+function dragStart(e,id){dragId=id;setTimeout(()=>e.target.classList.add('dragging'),0);}
+function dragEnd(e){e.target.classList.remove('dragging');}
+function dragOver(e){e.preventDefault();e.currentTarget.querySelector('.kanban-cards').classList.add('drag-over');}
+function drop(e,col){e.preventDefault();e.currentTarget.querySelector('.kanban-cards').classList.remove('drag-over');if(dragId){const r=state.resources.find(r=>r.id===dragId);if(r)r.col=col;dragId=null;saveState();renderResources();}}
+document.addEventListener('dragover',()=>document.querySelectorAll('.kanban-cards').forEach(c=>c.classList.remove('drag-over')));
+
+// ── NOTES ─────────────────────────────────────────
+function newNote(){const note={id:Date.now(),title:'Nouvelle note',body:'',tag:'general',date:new Date().toLocaleDateString('fr-FR')};state.notes.unshift(note);state.currentNote=note.id;saveState();renderNotes();document.getElementById('note-title').focus();}
+function deleteNote(){if(!state.currentNote)return;if(!confirm('Supprimer ?'))return;state.notes=state.notes.filter(n=>n.id!==state.currentNote);state.currentNote=state.notes[0]?.id||null;saveState();renderNotes();}
+function selectNote(id){state.currentNote=id;renderNotes();}
+function saveCurrentNote(){if(!state.currentNote)return;const note=state.notes.find(n=>n.id===state.currentNote);if(!note)return;note.title=document.getElementById('note-title').value||'Sans titre';note.body=document.getElementById('note-body').value;note.date=new Date().toLocaleDateString('fr-FR');saveState();renderNotesList();}
+function setNoteTag(tag){if(!state.currentNote)return;const note=state.notes.find(n=>n.id===state.currentNote);if(note){note.tag=tag;saveState();}}
+function renderNotesList(){const el=document.getElementById('notes-list');el.innerHTML=state.notes.length?state.notes.map(n=>`<div class="note-item ${n.id===state.currentNote?'active':''}" onclick="selectNote(${n.id})"><div class="note-item-title">${n.title}</div><div class="note-item-preview">${n.body.slice(0,60)||'Note vide...'}</div><div class="note-item-date">${n.date}</div></div>`).join(''):'<div class="empty-state" style="padding:40px"><div class="empty-icon">📝</div><div class="empty-text">Aucune note</div></div>';}
+function renderNotes(){renderNotesList();const note=state.notes.find(n=>n.id===state.currentNote);document.getElementById('note-title').value=note?note.title:'';document.getElementById('note-body').value=note?note.body:'';}
+
+// ── ROADMAP ───────────────────────────────────────
+function togglePhaseStatus(id){const p=state.phases.find(p=>p.id===id);const c=['todo','inprogress','done'];p.status=c[(c.indexOf(p.status)+1)%3];saveState();renderRoadmap();}
+function renderRoadmap(){
+  const sl={todo:'— À faire',inprogress:'▶ En cours',done:'✓ Terminé'};
+  const sc={todo:'var(--text3)',inprogress:'var(--yellow)',done:'var(--accent)'};
+  document.getElementById('roadmap-phases').innerHTML=state.phases.map(p=>`<div style="background:var(--card);border:1px solid ${p.status==='inprogress'?'rgba(255,179,0,0.3)':p.status==='done'?'rgba(0,230,118,0.2)':'var(--border)'};border-radius:var(--radius);padding:24px;margin-bottom:12px;cursor:pointer;transition:all 0.2s" onclick="togglePhaseStatus(${p.id})"><div style="display:flex;align-items:center;gap:16px;margin-bottom:12px"><div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--border2);line-height:1">0${p.id}</div><div style="flex:1"><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px">${p.name}</div><div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)">${p.period}</div></div><div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:${sc[p.status]};border:1px solid ${sc[p.status]};padding:4px 10px;border-radius:20px">${sl[p.status]}</div></div><div style="font-size:13px;color:var(--text2);line-height:1.6">${p.desc}</div><div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--text3);margin-top:12px">Cliquer pour changer →</div></div>`).join('');
+  const active=state.phases.find(p=>p.status==='inprogress')||state.phases.find(p=>p.status==='todo');
+  if(active) document.getElementById('phaseIndicator').textContent=`📚 PHASE ${active.id} — ${active.name.toUpperCase()}`;
+}
+
+// ── GLOSSAIRE ─────────────────────────────────────
+const GLOSSARY=[
+  {term:'Long',cat:'Ordres',color:'var(--accent)',def:'Acheter un actif en espérant que son prix monte. "Être long" = tu as acheté et tu attends la hausse.'},
+  {term:'Short',cat:'Ordres',color:'var(--accent)',def:"Vendre un actif que tu ne possèdes pas encore, en espérant le racheter moins cher. Tu gagnes si le prix baisse."},
+  {term:'Market Order',cat:'Ordres',color:'var(--accent)',def:'Ordre au prix du marché actuel. Exécution immédiate, mais tu prends le prix disponible au moment T.'},
+  {term:'Limit Order',cat:'Ordres',color:'var(--accent)',def:"Ordre déclenché seulement si le prix atteint un niveau que tu as défini. Tu contrôles ton prix d'entrée."},
+  {term:'Stop Loss (SL)',cat:'Ordres',color:'var(--accent)',def:"Niveau de prix auquel tu sors automatiquement d'un trade perdant. OBLIGATOIRE sur chaque trade."},
+  {term:'Take Profit (TP)',cat:'Ordres',color:'var(--accent)',def:"Niveau de prix auquel tu sors automatiquement d'un trade gagnant pour encaisser tes gains."},
+  {term:'Trailing Stop',cat:'Ordres',color:'var(--accent)',def:'Stop loss qui se déplace automatiquement avec le prix pour protéger tes gains progressifs.'},
+  {term:'Support',cat:'Analyse',color:'var(--blue)',def:'Zone de prix où les acheteurs interviennent et stoppent une baisse. Le prix "rebondit" dessus.'},
+  {term:'Résistance',cat:'Analyse',color:'var(--blue)',def:'Zone de prix où les vendeurs bloquent une hausse. Le prix "bute" contre.'},
+  {term:'Tendance (Trend)',cat:'Analyse',color:'var(--blue)',def:'Direction générale du marché. Haussière (uptrend), baissière (downtrend) ou latérale (range).'},
+  {term:'Chandelier (Candle)',cat:'Analyse',color:'var(--blue)',def:"Représentation graphique du prix sur une période. Montre l'ouverture, fermeture, plus haut et plus bas."},
+  {term:'Timeframe (TF)',cat:'Analyse',color:'var(--blue)',def:'Unité de temps du graphique. M1=1min, H1=1h, H4=4h, D1=journalier. Plus grand = plus fiable.'},
+  {term:'Breakout',cat:'Analyse',color:'var(--blue)',def:"Quand le prix casse une zone de support/résistance importante. Souvent suivi d'un fort mouvement."},
+  {term:'Retest',cat:'Analyse',color:'var(--blue)',def:"Après un breakout, le prix revient tester l'ancienne zone. Souvent une bonne entrée."},
+  {term:'Structure de marché',cat:'Analyse',color:'var(--blue)',def:'Séquence de hauts et de bas. Hauts/bas croissants = haussier. Hauts/bas décroissants = baissier.'},
+  {term:'HH / HL / LH / LL',cat:'Analyse',color:'var(--blue)',def:'Higher High, Higher Low, Lower High, Lower Low. Sert à lire la structure de marché.'},
+  {term:'Consolidation',cat:'Analyse',color:'var(--blue)',def:'Phase où le prix évolue en range serré. Souvent avant un fort mouvement.'},
+  {term:'Divergence',cat:'Analyse',color:'var(--blue)',def:"Quand le prix fait un nouveau high mais l'indicateur (RSI) ne confirme pas. Signal de retournement."},
+  {term:'Risk/Reward (R:R)',cat:'Risk Management',color:'var(--red)',def:"Ratio risque/gain. R:R 1:2 = tu risques 10€ pour en gagner 20€. Vise minimum 1:2."},
+  {term:'Position Size',cat:'Risk Management',color:'var(--red)',def:"Taille de ta position. Calculée selon ton capital et le % de risque accepté par trade."},
+  {term:'Drawdown',cat:'Risk Management',color:'var(--red)',def:"Baisse maximale depuis un sommet de capital. -20% de drawdown = tu as perdu 20% depuis ton pic."},
+  {term:'Risk per trade',cat:'Risk Management',color:'var(--red)',def:"% du capital risqué sur un trade. Règle standard : 1-2% maximum."},
+  {term:'Overtrading',cat:'Risk Management',color:'var(--red)',def:"Trader trop souvent par ennui ou pour se refaire. Un des pires ennemis du débutant."},
+  {term:'Revenge Trading',cat:'Risk Management',color:'var(--red)',def:"Trader pour récupérer une perte en mode émotionnel. Catastrophique. Toujours plus de pertes."},
+  {term:'Levier (Leverage)',cat:'Risk Management',color:'var(--red)',def:"Amplificateur de position. x10 = tu contrôles 10x ton capital. Amplifie gains ET pertes."},
+  {term:'Margin Call',cat:'Risk Management',color:'var(--red)',def:"Le broker ferme tes positions de force faute de marge. À éviter absolument."},
+  {term:'Pip',cat:'Marché',color:'var(--yellow)',def:"Plus petite unité de variation Forex. Sur EUR/USD, 1 pip = 0.0001."},
+  {term:'Spread',cat:'Marché',color:'var(--yellow)',def:"Différence entre prix d'achat et de vente. C'est la commission du broker."},
+  {term:'Liquidité',cat:'Marché',color:'var(--yellow)',def:"Facilité à acheter/vendre sans faire bouger le prix. Forex et Nasdaq = très liquides."},
+  {term:'Volatilité',cat:'Marché',color:'var(--yellow)',def:"Amplitude des mouvements. Plus volatile = plus de risque et d'opportunité."},
+  {term:'Bull Market',cat:'Marché',color:'var(--yellow)',def:"Marché en hausse prolongée. Le taureau attaque vers le haut."},
+  {term:'Bear Market',cat:'Marché',color:'var(--yellow)',def:"Marché en baisse prolongée. L'ours attaque vers le bas."},
+  {term:'Session',cat:'Marché',color:'var(--yellow)',def:"Horaires d'activité d'une bourse. London (9h-17h) et New York (14h-22h heure FR)."},
+  {term:'NFP',cat:'Marché',color:'var(--yellow)',def:"Non-Farm Payrolls. Chiffre emploi US, 1er vendredi du mois. Move très fort les marchés."},
+  {term:'P&L',cat:'Performance',color:'var(--purple)',def:"Profit & Loss. Tes gains et pertes. Positif = tu gagnes. La métrique principale."},
+  {term:'Win Rate',cat:'Performance',color:'var(--purple)',def:"% de trades gagnants. Un bon win rate seul ne suffit pas sans bon R:R."},
+  {term:'Expectancy',cat:'Performance',color:'var(--purple)',def:"Gain moyen par trade. (Win Rate × Gain moyen) − (Loss Rate × Perte moyenne). Doit être positif."},
+  {term:'Equity Curve',cat:'Performance',color:'var(--purple)',def:"Courbe de ton capital dans le temps. Une courbe qui monte = bonne stratégie."},
+  {term:'Backtest',cat:'Performance',color:'var(--purple)',def:"Tester sa stratégie sur données historiques pour voir comment elle aurait performé."},
+  {term:'Prop Firm',cat:'Prop Firms',color:'#ff6b35',def:"Société qui te donne un capital à trader (FTMO = jusqu'à 400k€). Tu gardes 70-90% des profits."},
+  {term:'Challenge FTMO',cat:'Prop Firms',color:'#ff6b35',def:"2 phases : Phase 1 = +10% en 30j. Phase 2 = +5%. Ensuite tu trades leur argent."},
+  {term:'Funded Account',cat:'Prop Firms',color:'#ff6b35',def:"Compte financé par la prop firm. Tu trades leur argent et gardes une part des profits."},
+  {term:'Setup',cat:'Stratégie',color:'#00bcd4',def:"Conditions spécifiques à réunir avant d'entrer un trade. Ex : rebond support en tendance haussière."},
+  {term:'Edge',cat:'Stratégie',color:'#00bcd4',def:"Avantage statistique de ta stratégie. Avoir un edge = tu gagnes plus que tu ne perds sur la durée."},
+  {term:'FOMO',cat:'Stratégie',color:'#00bcd4',def:"Fear Of Missing Out. Peur de rater un mouvement. Te pousse à rentrer sans setup. Très dangereux."},
+  {term:'Paper Trading',cat:'Stratégie',color:'#00bcd4',def:"Trading simulé avec argent fictif. Obligatoire avant le réel."},
+  {term:'Scalping',cat:'Stratégie',color:'#00bcd4',def:"Trading très court terme (secondes/minutes). Stressant, déconseillé en débutant."},
+  {term:'Swing Trading',cat:'Stratégie',color:'#00bcd4',def:"Trading sur plusieurs jours/semaines. Moins de stress, plus adapté aux débutants."},
+  {term:'Day Trading',cat:'Stratégie',color:'#00bcd4',def:"Ouvrir et fermer des trades dans la même journée."},
+];
+
+let glossaryFilter='Tous';
+function renderGlossary(){
+  const cats=['Tous',...new Set(GLOSSARY.map(g=>g.cat))];
+  document.getElementById('glossary-cat-filters').innerHTML=cats.map(c=>`<button onclick="setGlossaryCat('${c}')" style="font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;padding:4px 10px;border-radius:20px;cursor:pointer;transition:all 0.15s;background:${glossaryFilter===c?'var(--accent-dim2)':'var(--surface)'};border:1px solid ${glossaryFilter===c?'rgba(0,230,118,0.3)':'var(--border2)'};color:${glossaryFilter===c?'var(--accent)':'var(--text2)'};text-transform:uppercase">${c}</button>`).join('');
+  filterGlossary();
+}
+function setGlossaryCat(cat){glossaryFilter=cat;renderGlossary();}
+function filterGlossary(){
+  const search=(document.getElementById('glossary-search')?.value||'').toLowerCase();
+  const items=GLOSSARY.filter(g=>(glossaryFilter==='Tous'||g.cat===glossaryFilter)&&(!search||g.term.toLowerCase().includes(search)||g.def.toLowerCase().includes(search)));
+  document.getElementById('glossary-grid').innerHTML=items.length?items.map(g=>`<div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:border-color 0.2s" onmouseenter="this.style.borderColor='${g.color}55'" onmouseleave="this.style.borderColor='var(--border)'"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px"><span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:${g.color};line-height:1">${g.term}</span><span style="font-family:'JetBrains Mono',monospace;font-size:8px;padding:2px 7px;border-radius:20px;border:1px solid ${g.color}55;color:${g.color};background:${g.color}11;flex-shrink:0;margin-top:4px">${g.cat}</span></div><div style="font-size:13px;color:var(--text2);line-height:1.6">${g.def}</div></div>`).join(''):`<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text3);padding:40px;grid-column:1/-1;text-align:center">Aucun résultat</div>`;
+}
+
+// ── INIT ──────────────────────────────────────────
+loadState();
+const savedTheme=localStorage.getItem('tradeos-theme')||'dark';
+setTheme(savedTheme);
+initDate();
+renderDashboard();
+
+if(!state.resources.length){
+  state.resources=[
+    {id:1,title:'TradingView — Graphiques',type:'🔧 Outil',url:'https://tradingview.com',col:'ref'},
+    {id:2,title:'Calendrier Économique',type:'🔧 Outil',url:'https://investing.com/economic-calendar/',col:'ref'},
+    {id:3,title:'Trading dans la Zone — Mark Douglas',type:'📚 Livre',url:'',col:'todo'},
+    {id:4,title:"Bases de l'analyse technique",type:'🎥 Vidéo',url:'https://youtube.com',col:'todo'},
+    {id:5,title:'FTMO Practice Account',type:'🔧 Outil',url:'https://ftmo.com',col:'todo'},
+  ];
+  saveState();
+}
+if(!state.notes.length){
+  state.notes=[{id:1,title:'MES RÈGLES DE TRADING',body:"1. Je ne risque jamais plus de 2% par trade\n2. Stop loss TOUJOURS défini avant d'entrer\n3. Je trade seulement mon setup identifié\n4. Si je suis émotionnel → je ne trade pas\n5. Je note chaque trade dans ce journal\n6. Session London (9h-12h) ou NY (14h-17h) seulement\n7. Si je perds 3 trades de suite → stop pour la journée",tag:'risk',date:new Date().toLocaleDateString('fr-FR')}];
+  state.currentNote=1;saveState();
+}
+
+// ── EXPORT / IMPORT ───────────────────────────────
+function exportData(){
+  const data=JSON.stringify({...state,exportDate:new Date().toISOString(),version:'3'},null,2);
+  const blob=new Blob([data],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='tradeos-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const imported=JSON.parse(ev.target.result);
+      if(!imported.trades&&!imported.notes&&!imported.capital){
+        alert('Fichier invalide — ce fichier ne ressemble pas à une sauvegarde TRADE OS.');
+        return;
+      }
+      if(!confirm('Importer ces données va remplacer tout ce que tu as actuellement. Continuer ?')) return;
+      state={...state,...imported};
+      delete state.exportDate;delete state.version;
+      saveState();
+      renderDashboard();
+      alert('✅ Import réussi !');
+    }catch(err){
+      alert('Erreur lors de la lecture du fichier JSON.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+</script>
+</body>
+</html>
